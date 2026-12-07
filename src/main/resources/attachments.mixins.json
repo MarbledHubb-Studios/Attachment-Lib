@@ -4,12 +4,16 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "IItemStackExtensionMixin",
+    "ItemEntityMixin",
+    "ItemStackMixin",
     "LivingEntityMixin"
   ],
   "client": [
     "client.AbstractContainerScreenInvoker",
+    "client.ClientHooksMixin",
     "client.HumanoidArmorLayerInvoker",
-    "client.HumanoidArmorLayerMixin"
+    "client.HumanoidArmorLayerMixin",
+    "client.RenderLayerAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
