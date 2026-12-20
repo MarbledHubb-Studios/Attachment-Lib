@@ -18,7 +18,7 @@ import java.util.stream.Collectors;
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
     @Inject(method = "onEquipItem", at = @At("HEAD"), cancellable = true)
-    private void onEquipItem(EquipmentSlot slot, ItemStack oldItem, ItemStack newItem, CallbackInfo ci) {
+    private void injectToOnEquipItem(EquipmentSlot slot, ItemStack oldItem, ItemStack newItem, CallbackInfo ci) {
         if (oldItem.getItem() instanceof AttachmentHolderItem && oldItem.getItem() == newItem.getItem()) {
             Map<DataComponentType<?>, Optional<?>> oldComponents = oldItem.getComponentsPatch().entrySet().stream()
                     .filter(entry ->
