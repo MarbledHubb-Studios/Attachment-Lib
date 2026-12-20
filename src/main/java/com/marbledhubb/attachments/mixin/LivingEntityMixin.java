@@ -13,8 +13,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
     @Inject(method = "onEquipItem", at = @At("HEAD"), cancellable = true)
-    private void onEquipItem(EquipmentSlot slot, ItemStack oldItem, ItemStack newItem, CallbackInfo ci) {
-        if (oldItem.getItem() instanceof AttachmentHolderItem && oldItem.getItem() == newItem.getItem()) {
+    private void injectToOnEquipItem(EquipmentSlot slot, ItemStack oldItem, ItemStack newItem, CallbackInfo ci) {
+        if (oldItem.getItem() instanceof AttachmentHolderItem && oldItem.is(newItem.getItem())) {
             CompoundTag oldTag = oldItem.getOrCreateTag().copy();
             oldTag.remove("Attachments");
             oldTag.remove("SelectedSlot");

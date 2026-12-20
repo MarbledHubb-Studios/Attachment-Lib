@@ -91,7 +91,7 @@ public class ItemStackMixin {
     }
 
     @Inject(method = "use", at = @At("HEAD"), cancellable = true)
-    private void use(Level level, Player player, InteractionHand usedHand, CallbackInfoReturnable<InteractionResultHolder<ItemStack>> cir) {
+    private void injectToUse(Level level, Player player, InteractionHand usedHand, CallbackInfoReturnable<InteractionResultHolder<ItemStack>> cir) {
         for (EquipmentSlot equipmentSlot : EquipmentSlot.values()) {
             if ((equipmentSlot == EquipmentSlot.MAINHAND && usedHand == InteractionHand.MAIN_HAND) || (equipmentSlot == EquipmentSlot.OFFHAND && usedHand == InteractionHand.OFF_HAND))
                 continue;

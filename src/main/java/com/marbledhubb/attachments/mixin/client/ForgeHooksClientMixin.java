@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ForgeHooksClient.class)
 public class ForgeHooksClientMixin {
-    @Inject(method = "getArmorModel", at = @At("RETURN"), cancellable = true)
+    @Inject(method = "getArmorModel", at = @At("RETURN"), cancellable = true, remap = false)
     private static void modifyArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original, CallbackInfoReturnable<Model> cir) {
         if (itemStack.getItem() instanceof AttachmentHolderItem) {
             Model result = AttachmentHolderItem.getArmorModel(cir.getReturnValue(), livingEntity, itemStack, equipmentSlot);
